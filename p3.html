@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Проєкт 3 — Підрахунок геометричних фігур (OpenCV + Canny)</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css"
+  />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    .nav-back {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 999999;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .nav-back:hover {
+      background: #334155;
+      transform: translateY(-1px);
+    }
+
+    .status-banner {
+      max-width: 640px;
+      margin: 64px auto;
+      padding: 24px 28px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      line-height: 1.6;
+    }
+
+    .status-banner code {
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <a class="nav-back" href="index.html">← На головну</a>
+  <div id="root">
+    <div class="status-banner" id="loading-banner">
+      Завантаження WebAssembly-середовища <strong>stlite</strong> та бібліотеки <strong>OpenCV</strong>...
+      Перший запуск у браузері може тривати кілька секунд.
+    </div>
+  </div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      document.getElementById("loading-banner").innerHTML =
+        "<strong>Локальний запуск через file:// обмежено політикою CORS браузера.</strong><br>" +
+        "Відкрийте цю сторінку через GitHub Pages або локальний HTTP-сервер у теці проєкту:<br>" +
+        "<code>python -m http.server 8000</code> і перейдіть на <code>http://localhost:8000/p3.html</code>.";
+    }
+  </script>
+
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+
+    if (window.location.protocol !== "file:") {
+      mount(
+        {
+          requirements: ["opencv-python", "numpy"],
+          entrypoint: "p3.py",
+          files: {
+            "p3.py": { url: "./p3.py" },
+            "figures.png": { url: "./figures.png" },
+          },
+        },
+        document.getElementById("root")
+      );
+    }
+  </script>
+</body>
+</html>
